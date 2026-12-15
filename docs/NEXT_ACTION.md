@@ -1,5 +1,7 @@
 # Việc kế tiếp
 
-**Mốc 1 · Prototype.** Chờ Nam giao thực hiện. Đọc mục 1, 2, 7 trong PROJECT_PLAN.md và DESIGN_SYSTEM.md. Kiểm đúng thư mục mới, Node, npm, Git và mockup hiện có. Dựng luồng từ trang chủ đến sao chép lời mẫu, thử Video trống. Dừng ở bước duyệt bố cục và 8 ảnh chụp. Thay nội dung này bằng bước thực tế tiếp theo sau phiên.
+**Mốc 2 · MDX và luồng biên tập.** Nam đã duyệt bố cục Mốc 1. Chờ Nam giao triển khai theo [kế hoạch Mốc 2](PROJECT_PLAN.md#mốc-2--mdx-và-luồng-biên-tập).
 
-Phạm vi commit khởi đầu trên nhánh `main` gồm `AGENTS.md`, `BAT-DAU.md` và `docs/`.
+Đầu vào gồm một bài mẫu, một hướng dẫn và một video nháp. Có thể dùng dữ liệu thử biệt lập khi nội dung thật chưa được duyệt.
+
+Tích hợp MDX và kiểm dữ liệu, chuyển giao diện sang dữ liệu dùng chung, tạo chỉ mục riêng cho dev và public, kiểm tra media và sinh sitemap. Thêm các lệnh `content:status`, `content:check`, `content:generate` cùng trang `/bien-tap` chỉ đọc trên local dev. Chạy D01–D06 để kiểm thêm, sửa, xuất bản và rút nội dung về nháp, đồng thời xác nhận nháp không lộ sau chuỗi dev → build → start. Dừng ở bước Nam duyệt luồng biên tập.
