@@ -1,4 +1,6 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
 @import "@fontsource/be-vietnam-pro/latin-400.css";
 @import "@fontsource/be-vietnam-pro/vietnamese-400.css";
 @import "@fontsource/be-vietnam-pro/latin-600.css";
@@ -88,6 +90,17 @@ a:focus-visible, button:focus-visible { outline: 3px solid #bf722d; outline-offs
 .card-body svg, .text-link { color: var(--red); }
 .card-body p, .sample-card-body p { margin-top: .5rem; font-size: .92rem; color: #545b55; }
 .featured { margin-bottom: 60px; }
+#chon-dip:last-child { margin-bottom: 60px; }
+.guide { max-width: 70ch; margin: 2rem auto; font-size: 1.125rem; line-height: 1.7; }
+.guide h2 { font-size: 1.8rem; margin: 1.8rem 0 .75rem; }
+.guide p + p, .reader p + p { margin-top: .85rem; }
+.editor { padding-top: 2rem; overflow-wrap: anywhere; }
+.editor h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 1rem; }
+.editor h2 { font-size: 1.25rem; letter-spacing: 0; margin: .5rem 0; }
+.editor section, .editor [role=alert] { padding: 1.35rem; background: #fffcf5; border: 1px solid var(--line); margin-top: 1rem; }
+.editor .issue, .editor [role=alert] { color: var(--red); }
+.editor summary { cursor: pointer; margin-top: 1rem; }
+.editor pre { white-space: pre-wrap; font-size: .9rem; padding: 1rem; background: #efeadd; }
 .sample-card { display: grid; grid-template-columns: minmax(220px,.6fr) 1fr; align-items: center; max-width: 920px; margin-top: 22px; }
 .sample-card .kicker { color: var(--red); }
 .sample-card h3 { margin-top: .3rem; }

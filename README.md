@@ -1,6 +1,6 @@
 # Thư viện phát biểu
 
-Prototype nội bộ của Mốc 1. Tại [trang chủ local](http://127.0.0.1:3100), chọn **Chọn dịp phát biểu → Đám cưới → Phát biểu đại diện nhà trai**. Trong mục lục, chọn **Lời phát biểu mẫu**, bấm **Sao chép lời mẫu** rồi mở **Video** trên thanh điều hướng.
+Mốc 2 dùng MDX cục bộ. Ba nội dung ban đầu ở trạng thái `draft`. Mở [Biên tập](http://127.0.0.1:3000/bien-tap) trên máy chạy dev để xem bản nháp. Danh sách, bài nổi bật, trang chi tiết công khai và sitemap lấy dữ liệu `published`.
 
 ## Chạy trên Windows
 
@@ -8,6 +8,15 @@ Mở PowerShell tại `D:\2026\projects\thu-vien-phat-bieu`. Môi trường đã
 
 ```powershell
 npm.cmd install --no-fund --no-audit
+npm.cmd run content:status
+npm.cmd run content:check
+npm.cmd run content:generate
+npm.cmd run dev -- --port 3000
+```
+
+Lệnh dev theo dõi `content/` và `public/images/`. Sau khi lưu tệp, tải lại trang để xem kết quả. Dừng dev bằng Ctrl+C trước khi dựng bản production local. Chạy từng lệnh sau, dừng nếu có lỗi.
+
+```powershell
 npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd run build
@@ -16,13 +25,23 @@ npm.cmd start -- --hostname 127.0.0.1 --port 3100
 
 Khi đã có bản build trong `.next/`, dùng riêng lệnh cuối để mở lại máy chủ trên cổng 3100. Giữ cửa sổ máy chủ mở khi xem. Nhấn Ctrl+C trong cửa sổ đó để dừng.
 
+## Tự thử biên tập trên máy
+
+1. Mở [bài nháp Đại diện nhà trai](http://127.0.0.1:3000/bien-tap?xem=bai-phat-bieu/dai-dien-nha-trai). Chọn **Lời phát biểu mẫu** trong mục lục và thử sao chép. Hai phút là mục tiêu của bài hoàn chỉnh.
+2. Trong [tệp MDX](content/bai-phat-bieu/dai-dien-nha-trai.mdx), tạm xóa dòng `durationMinutes: 2`. Lưu, tải lại [Biên tập](http://127.0.0.1:3000/bien-tap) để xem tên tệp, trường thiếu và nguồn. Thêm lại dòng đó. Video vẫn báo thiếu ngày, ID và thời lượng cho tới khi có clip.
+3. Để thử xuất bản trên máy, đổi `status: draft` thành `status: published` trong bài mẫu. Kiểm ngày đăng có dấu nháy và không ở tương lai. Chạy `npm.cmd run content:check` ở cửa sổ thứ hai. Mở [Trang chủ](http://127.0.0.1:3000) → **Đám cưới** → **Phát biểu đại diện nhà trai**. Xem thêm [sitemap](http://127.0.0.1:3000/sitemap.xml). Đổi trạng thái của [hướng dẫn](content/huong-dan/chuan-bi-phat-bieu-le-cuoi.mdx) tương tự để thử liên kết đến bài.
+4. Khi có ảnh được duyệt trong `public/images/`, thêm `cover: {src: /images/ten-anh.webp, alt: Mô tả ảnh}` với tên và mô tả thực. Đổi ảnh hoặc bỏ trường để trở về ảnh mặc định của dịp. Trong lúc chờ ảnh, các tệp dịp dùng khung đồ họa Mốc 1.
+5. Đổi lại bài mẫu thành `draft`. Kiểm danh sách, bài nổi bật và liên kết ở hướng dẫn đã ẩn bài. Đưa hướng dẫn về `draft` nếu đã thử. Dừng dev, build rồi start để kiểm [URL bài](http://127.0.0.1:3100/bai-phat-bieu/dai-dien-nha-trai) và [Biên tập](http://127.0.0.1:3100/bien-tap) trả 404. Khởi động dev lại để xem nháp.
+
 ## Kiểm luồng và xem ảnh
 
-Khi máy chủ đang chạy, mở PowerShell thứ hai trong thư mục dự án. Script dùng Google Chrome cài trên Windows, thử điều hướng, quyền clipboard, Video trống và tràn ngang ở bốn chiều rộng. Mỗi lần chạy sẽ cập nhật tám ảnh PNG toàn trang tại hai chiều rộng bàn giao.
+Mốc 2 dùng Google Chrome và Playwright để kiểm D01–D06. Script tạo bản sao tạm, cài gói từ lockfile, dựng hai lần với dữ liệu thử và dọn bản sao khi kết thúc.
 
 ```powershell
-node scripts/check-prototype.mjs
+npm.cmd run test:content
 ```
+
+Các ảnh dưới đây ghi nhận prototype Mốc 1 tại commit `61c92b9`. Script `scripts/check-prototype.mjs` dành cho bộ dữ liệu ở commit đó.
 
 | Màn hình | 390 × 844 | 1440 × 900 |
 |---|---|---|
@@ -35,6 +54,8 @@ node scripts/check-prototype.mjs
 
 - `app/` chứa các route App Router, bố cục chung và CSS responsive.
 - `components/library.tsx` chứa thẻ bài, khung thay ảnh, breadcrumb và bố cục danh sách. `components/copy-speech.tsx` xử lý clipboard và thông báo khi bị từ chối.
-- `lib/prototype.ts` chứa ba dịp và một bài minh họa nội bộ. Hai phút là thời lượng mục tiêu cho bài hoàn chỉnh.
+- `content/site/` lưu hero, banner và ba dịp. Các thư mục còn lại trong `content/` chứa bài mẫu, hướng dẫn, video theo [hợp đồng dữ liệu](docs/DATA_CONTRACT.md).
+- `scripts/schema.mjs` kiểm trường và media. `scripts/catalog.mjs` kiểm tham chiếu. `scripts/content.mjs` sinh chỉ mục và danh sách import phía máy chủ trong `generated/`. `scripts/dev.mjs` theo dõi thay đổi. Chỉ sửa nguồn MDX.
+- `content:status` liệt kê tệp và chênh lệch từ lần sinh thành công gần nhất. `content:check` báo lỗi xuất bản với mã thoát khác 0. `content:generate` sinh lại chỉ mục công khai. Dev sinh thêm chỉ mục nháp. Build thay chỉ mục dev bằng bản trống rồi dựng lại dữ liệu công khai. Sitemap dùng `SITE_URL` khi có, mặc định là `http://127.0.0.1:3100`.
 - `package.json`, `package-lock.json` và `tsconfig.json` ghi scripts, phiên bản phụ thuộc và chế độ strict.
 - [Trạng thái dự án](docs/PROJECT_STATUS.md) và [việc kế tiếp](docs/NEXT_ACTION.md) ghi kết quả Mốc 1 và điểm chờ duyệt.

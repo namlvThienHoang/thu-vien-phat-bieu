@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { Listing } from "@/components/library";
-import { occasions } from "@/lib/prototype";
+import { site } from "@/generated/public";
+
+const { occasions } = site;
 
 type Props = { params: Promise<{ occasion: string }> };
 export function generateStaticParams() { return occasions.map(o => ({ occasion: o.slug })); }
