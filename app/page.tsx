@@ -2,10 +2,17 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, BookOpen } from "lucide-react";
 import { Artwork, SampleCard } from "@/components/library";
 import { site, catalog } from "@/generated/public";
+import { featuredSpeech } from "@/lib/content/listing";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = {
+  ...pageMetadata("/", "Thư viện phát biểu", site.hero.description, site.hero.image),
+  title: { absolute: "Thư viện phát biểu" },
+};
 
 export default function Home() {
   const { hero, occasions } = site;
-  const featured = catalog.speeches.find(item => item.featured) ?? catalog.speeches[0];
+  const featured = featuredSpeech(catalog.speeches);
   return <main id="main">
     <section className="hero"><div className="shell hero-inner">
       <div className="hero-copy"><p className="kicker"><span className="short-rule" />Thư viện phát biểu</p>

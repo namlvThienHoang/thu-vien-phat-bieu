@@ -26,7 +26,7 @@ h1, h2, h3 { line-height: 1.26; }
 h2 { font-size: clamp(1.72rem, 3vw, 2.55rem); letter-spacing: -.045em; }
 h3 { font-size: 1.65rem; letter-spacing: -.04em; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 3px solid #bf722d; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #bf722d; outline-offset: 4px; }
 [id] { scroll-margin-top: 1rem; }
 .shell { width: min(1184px, calc(100% - 6rem)); margin-inline: auto; }
 .skip { position: fixed; z-index: 10; top: -6rem; left: 1rem; background: white; padding: .5rem 1rem; }
@@ -104,6 +104,21 @@ a:focus-visible, button:focus-visible { outline: 3px solid #bf722d; outline-offs
 .sample-card { display: grid; grid-template-columns: minmax(220px,.6fr) 1fr; align-items: center; max-width: 920px; margin-top: 22px; }
 .sample-card .kicker { color: var(--red); }
 .sample-card h3 { margin-top: .3rem; }
+.speech-grid .sample-card { display: flex; flex-direction: column; align-items: stretch; margin: 0; }
+.speech-grid .sample-card-body { display: flex; flex: 1; flex-direction: column; }
+.speech-grid .sample-card-body p { flex: 1; }
+.speech-grid h3 { font-size: 1.4rem; }
+.speech-filters { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; margin: 1.4rem 0 1.75rem; }
+.speech-filters label { display: grid; flex: 1 1 12rem; min-width: 0; max-width: 20rem; font-weight: 600; font-size: .9rem; gap: .35rem; }
+.speech-filters select { width: 100%; min-width: 0; padding: .6rem .8rem; min-height: 46px; background: #fffcf5; color: var(--green); border: 1px solid #8c938c; border-radius: 5px; font-size: 1rem; font-weight: 400; }
+.speech-filters .text-link { margin: 0; min-height: 46px; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; font-size: .92rem; }
+.pagination a { color: var(--red); font-weight: 600; display: flex; align-items: center; gap: .25rem; min-height: 44px; }
+.pagination a:hover { text-decoration: underline; }
+.guide-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
+.guide-groups h3 { font-size: 1.25rem; }
+.guide-groups .text-link { flex-wrap: nowrap; }
+.guide-groups svg { flex-shrink: 0; }
 .meta, .meta span, .text-link { display: flex; align-items: center; flex-wrap: wrap; }
 .meta { gap: .35rem 1rem; margin-top: .75rem; font-size: .82rem; }
 .meta span, .text-link { gap: .45rem; }
@@ -141,7 +156,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #bf722d; outline-offs
 .reader article ul { list-style: disc; padding-left: 1.4rem; }
 .copy-control { margin-block: 1rem; }
 .copy-control span:not(:empty) { display: block; margin-top: .6rem; color: var(--green); font-size: .9rem; }
-.speech { white-space: pre-wrap; border-left: 3px solid var(--red); padding: 1.2rem; background: #f2eddf; }
+.speech { white-space: pre-wrap; user-select: text; border-left: 3px solid var(--red); padding: 1.2rem; background: #f2eddf; }
+.reader, .guide, .sample-card, .page-banner { overflow-wrap: anywhere; }
+.reader section:focus-visible { outline: 2px solid var(--red); outline-offset: 5px; }
 footer { border-top: 1px solid var(--line); padding-block: 24px; }
 footer span { color: #60645d; font-size: .78rem; }
 @media (max-width: 900px) {
@@ -154,7 +171,9 @@ footer span { color: #60645d; font-size: .78rem; }
   .header-inner { padding-top: 12px; min-height: auto; gap: 3px; flex-direction: column; align-items: flex-start; }
   .brand { font-size: 1.18rem; }
   .brand-icon { width: 30px; height: 30px; }
-  .site-header nav { gap: 1.7rem; }
+  .site-header nav { gap: 0 1.7rem; flex-wrap: wrap; }
+  .speech-filters label { flex-basis: 100%; max-width: none; }
+  .speech-filters .button { flex-grow: 1; }
   .site-header nav a { min-height: 40px; }
   .site-header nav a[aria-current]::after { bottom: 0; }
   .hero-inner { grid-template-columns: 1fr; padding-block: 28px; gap: 25px; }

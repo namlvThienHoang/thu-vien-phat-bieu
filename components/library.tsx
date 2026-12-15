@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, Clock3, MicVocal, Presentation, Wine, Flower2, UserRound } from "lucide-react";
 import Image from "next/image";
 import type { Media, Occasion, Speech } from "@/lib/content/types";
-import { catalog, site } from "@/generated/public";
+import { site } from "@/generated/public";
 
 export function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
   return <nav className="crumb" aria-label="Đường dẫn"><ol><li><Link href="/">Trang chủ</Link></li>{items.map(({label, href}) =>
@@ -45,28 +45,4 @@ export function SampleCard({ sample }: { sample: Speech }) {
 
 export function Meta({ sample }: { sample: Speech }) {
   return <div className="meta"><span><UserRound aria-hidden />{sample.roleLabel}</span><span><Clock3 aria-hidden />Mục tiêu {sample.durationMinutes} phút</span></div>;
-}
-
-export function Listing({ occasion }: { occasion?: Occasion }) {
-  const matches = (entry: { occasion: string }) => !occasion || entry.occasion === occasion.slug;
-  const speeches = catalog.speeches.filter(matches);
-  const guides = catalog.guides.filter(matches);
-  return <main id="main" className="shell inner-main">
-    <Breadcrumb items={occasion ? [{label:"Bài mẫu", href:"/bai-phat-bieu"},{label:occasion.name}] : [{label:"Bài mẫu"}]} />
-    <div className="page-banner"><Artwork kind={occasion?.slug ?? "hero"} media={occasion?.banner ?? occasion?.image} banner /><div className="banner-copy">
-      <h1>{occasion?.name ?? "Bài phát biểu mẫu"}</h1><p>{occasion?.description ?? "Chọn lời phát biểu phù hợp với dịp và vai trò của bạn."}</p>
-    </div></div>
-    <section className="section-block"><h2>Bài mẫu{occasion ? " cho dịp này" : " theo dịp"}</h2>
-      {speeches.map(sample => <SampleCard key={sample.slug} sample={sample} />)}
-      {!speeches.length && <div className="empty">
-        <h3>{occasion ? "Chưa có bài mẫu cho dịp này" : "Chưa có bài mẫu"}</h3>
-        <Link className="text-link" href={occasion ? "/bai-phat-bieu" : "/#chon-dip"}>
-          {occasion ? "Xem danh sách bài mẫu" : "Chọn dịp phát biểu"} <ArrowRight size={17} />
-        </Link>
-      </div>}
-    </section>
-    {guides.length > 0 && <section className="section-block"><h2>Hướng dẫn</h2>
-      {guides.map(guide => <Link key={guide.slug} className="text-link" href={`/huong-dan/${guide.slug}`}>{guide.title}</Link>)}
-    </section>}
-  </main>;
 }

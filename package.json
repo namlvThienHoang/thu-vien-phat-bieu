@@ -8,6 +8,9 @@
     "content:check": "node scripts/content.mjs check",
     "content:generate": "node scripts/content.mjs generate",
     "test:content": "node tests/content.mjs",
+    "test": "vitest run",
+    "test:e2e": "node tests/preview.mjs --test",
+    "preview:moc3": "node tests/preview.mjs",
     "lint": "eslint .",
     "typecheck": "node scripts/content.mjs generate && next typegen && tsc --noEmit",
     "build": "node scripts/content.mjs build && next build",
@@ -43,6 +46,7 @@
     "eslint-config-next": "^16.0.0",
     "playwright": "^1.55.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "vitest": "^4.1.12"
   }
 }

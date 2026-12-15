@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Reader } from "@/components/reader";
+import { pageMetadata } from "@/lib/metadata";
 import { catalog } from "@/generated/public";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +16,7 @@ async function getItem({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const item = await getItem(props);
-  return { title: item.title, description: item.summary };
+  return pageMetadata("/huong-dan/" + item.slug, item.title, item.summary, item.cover);
 }
 
 export default async function Page(props: Props) {

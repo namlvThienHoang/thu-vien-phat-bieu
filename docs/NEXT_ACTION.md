@@ -1,7 +1,7 @@
 # Việc kế tiếp
 
-**Mốc 3 · Nghiệp vụ đọc, lọc và chia sẻ.** Nam đã duyệt Mốc 2. Chờ Nam giao triển khai theo [kế hoạch Mốc 3](PROJECT_PLAN.md#mốc-3--nghiệp-vụ-đọc-lọc-và-chia-sẻ).
+**Mốc 4 · Nội dung và hình ảnh.** Nam đã duyệt Mốc 3. Chờ Nam giao triển khai và cung cấp nguồn ảnh có quyền sử dụng hoặc phạm vi tạo ảnh được phép. [Kế hoạch Mốc 4](PROJECT_PLAN.md#mốc-4--nội-dung-và-hình-ảnh).
 
-Hoàn thiện danh sách và chuyên mục. Dùng form GET với URL chuẩn hóa, kết hợp lọc vai trò và thời lượng, sắp xếp ổn định và phân trang 12 bài. Hoàn thiện bài nổi bật, hai trạng thái rỗng, nhóm hướng dẫn, metadata, canonical và sitemap. Kiểm mục lục, bốn phần của bài mẫu, sao chép nguyên `speechText` và chọn tay khi trình duyệt từ chối quyền.
+Ưu tiên bài Đại diện nhà trai với thời lượng mục tiêu hai phút và một phương án ảnh để Nam duyệt giọng văn và phong cách. Sau khi mẫu được duyệt, hoàn thiện tổng cộng 3 hướng dẫn, 5 bài mẫu và 11 ảnh chính. Tối ưu ảnh WebP và ghi đường dẫn, alt, nguồn và quyền sử dụng. [Danh mục biên tập và hình ảnh](CONTENT_GUIDELINES.md).
 
-Dùng Vitest và Playwright với dữ liệu thử biệt lập, gồm 13 bài cùng khớp, các biên 2/3/5/6 phút, bài cùng ngày, nháp và kết quả rỗng. Chạy nhóm F, R, U và hồi quy D. Nam duyệt luồng mở URL đã lọc, tải lại, chuyển trang, quay lại và sao chép ra trình soạn thảo.
+Giữ nội dung đang chờ duyệt ở `draft`. Khi được duyệt, chuẩn bị bản `published` trên local để kiểm số lượng. Chạy nhóm C, D, U và build. Bàn giao bảng đối chiếu slug, vai trò, thời lượng và cách đo, trạng thái, nguồn ảnh, ảnh chụp và các mục còn thiếu.

@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ArrowRight, Film } from "lucide-react";
 import { Artwork, Breadcrumb } from "@/components/library";
 import { site, catalog } from "@/generated/public";
+import { pageMetadata } from "@/lib/metadata";
 
 const { occasions, banner } = site;
 
-export const metadata = { title: "Thư viện video" };
+export const metadata = pageMetadata("/video", banner.title, banner.description, banner.image);
 
 export default async function VideoPage({ searchParams }: { searchParams: Promise<{ occasion?: string | string[] }> }) {
   const { occasion } = await searchParams;

@@ -35,21 +35,31 @@ export async function Reader({ item }: { item: Speech | Guide }) {
 
 async function SpeechBody({ item }: { item: Speech }) {
   const { default: Intro, outline, speechText, tips } = await item.load();
+  const guides = catalog.guides.filter(guide => guide.occasion === item.occasion);
+  const video = catalog.videos.find(clip => clip.slug === item.videoSlug);
   return <div className="reader">
     <aside><nav aria-label="Mục lục">
       <h2><List size={20} />Mục lục</h2>
       <ol>{sections.map(([id, name]) => <li key={id}><Link href={`#${id}`}>{name}</Link></li>)}</ol>
+      {video && <Link className="text-link" href="#video">Xem video</Link>}
     </nav></aside>
     <article>
-      <section id="loi-dan"><h2>Lời dẫn</h2><Intro /></section>
-      <section id="dan-y"><h2>Dàn ý</h2><ul>{outline.map((line, i) => <li key={i}>{line}</li>)}</ul></section>
-      <section id="loi-mau">
+      <section id="loi-dan" tabIndex={-1}><h2>Lời dẫn</h2><Intro /></section>
+      <section id="dan-y" tabIndex={-1}><h2>Dàn ý</h2><ul>{outline.map((line, i) => <li key={i}>{line}</li>)}</ul></section>
+      <section id="loi-mau" tabIndex={-1}>
         <h2>Lời phát biểu mẫu</h2>
-        <CopySpeech text={speechText} />
-        <p className="speech">{speechText}</p>
+        <CopySpeech key={item.slug} text={speechText} />
+        <p id="speech-text" className="speech">{speechText}</p>
       </section>
-      <section id="ca-nhan-hoa"><h2>Gợi ý cá nhân hóa</h2>{tips.map((tip, i) => <p key={i}>{tip}</p>)}</section>
-      {item.videoSlug && <Link className="text-link" href={`/video#${item.videoSlug}`}>Xem video</Link>}
+      <section id="ca-nhan-hoa" tabIndex={-1}><h2>Gợi ý cá nhân hóa</h2>{tips.map((tip, i) => <p key={i}>{tip}</p>)}</section>
+      {video && <section id="video" tabIndex={-1}>
+        <h2>{video.title}</h2>
+        <Link className="text-link" href={`/video#${video.slug}`}>Mở trong thư viện video</Link>
+      </section>}
+      {guides.length > 0 && <section>
+        <h2>Hướng dẫn cùng dịp</h2>
+        {guides.map(guide => <Link className="text-link" key={guide.slug} href={`/huong-dan/${guide.slug}`}>{guide.title}</Link>)}
+      </section>}
     </article>
   </div>;
 }

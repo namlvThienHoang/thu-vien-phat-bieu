@@ -12,7 +12,8 @@ export function Header() {
     <div className="shell header-inner">
       <div className="brand-group"><Link href="/" className="brand"><span className="brand-icon"><AudioLines aria-hidden /></span>Thư viện phát biểu</Link><span className="prototype-label">Bản nội bộ</span></div>
       <nav aria-label="Điều hướng chính">{links.map(([href, label]) => {
-        const active = path === href || (href === "/bai-phat-bieu" && (path.startsWith("/dip/") || path.startsWith(href + "/")));
+        const active = path === href || (href === "/bai-phat-bieu" &&
+          (path.startsWith("/dip/") || path.startsWith("/huong-dan/") || path.startsWith(href + "/")));
         return <Link key={href} href={href} aria-current={active ? (path === href ? "page" : "location") : undefined}>{label}</Link>;
       })}</nav>
     </div>

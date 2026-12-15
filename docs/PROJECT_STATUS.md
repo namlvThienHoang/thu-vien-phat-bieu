@@ -1,12 +1,12 @@
 # Trạng thái Thư viện phát biểu
 
-Nam đã duyệt Mốc 2. Bản bàn giao nằm trong commit local `Hoàn thành Mốc 2 Thư viện phát biểu` trên nhánh `main`. Xem [Biên tập trên dev](http://127.0.0.1:3000/bien-tap), [production local](http://127.0.0.1:3100) và [cách mở lại](../README.md#chạy-trên-windows).
+Nam đã duyệt Mốc 3. Bản bàn giao nằm trong commit local `Hoàn thành Mốc 3 Thư viện phát biểu` trên nhánh `main`. Xem [cách mở lại bản thử với hai trang kết quả](../README.md#xem-thử-mốc-3).
 
 | Mốc | Trạng thái | Bằng chứng |
 |---|---|---|
 | 1 | Đã duyệt | Nam duyệt ngày 15/12/2026. [Tám ảnh toàn trang](../README.md#kiểm-luồng-và-xem-ảnh). |
 | 2 | Đã duyệt | Nam duyệt ngày 15/12/2026. D01–D06 đã đạt. [Cách tự thử](../README.md#tự-thử-biên-tập-trên-máy). |
-| 3 | Chưa bắt đầu | — |
+| 3 | Đã duyệt | Nam duyệt ngày 15/12/2026. F01–F06, R01–R03, U01–U03 và hồi quy D01–D06 đã đạt. |
 | 4 | Chưa bắt đầu | — |
 | 5 | Chưa bắt đầu | — |
 | 6 | Chưa bắt đầu | — |
@@ -66,3 +66,27 @@ Playwright 1.66.0, Chrome 158.0.8127.108 trên Windows. Script dùng thư mục 
 
 - `npm.cmd run content:status` và `npm.cmd run content:check` xác nhận bài `dai-dien-nha-trai`, hướng dẫn `chuan-bi-phat-bieu-le-cuoi` và video `ngat-nhip-loi-chao` đều ở trạng thái `draft`. Có 0 nội dung công khai và 0 lỗi chặn. Video nháp vẫn thiếu ngày, ID và thời lượng.
 - Đã rà soát phạm vi commit. Commit lưu mã kiểm thử D01–D06 để chạy lại. Dữ liệu do bài kiểm sinh trong thư mục tạm, bản build và chỉ mục sinh tự động nằm ngoài commit.
+
+### 2026-12-15 · Mốc 3 · Đọc, lọc và chia sẻ
+
+Đầu phiên thư mục làm việc sạch tại `bbd65508adb7258146c551a365b20a57576430b4`. Nam yêu cầu giữ thay đổi trong thư mục làm việc. Đã thêm bộ lọc GET trên danh sách và chuyên mục, chuẩn hóa URL, phân trang, nhóm hướng dẫn, liên kết đọc, metadata, canonical và sitemap. Chỉ mục dùng thứ tự ngày đăng giảm dần và slug tăng dần khi trùng ngày.
+
+Đã chạy trên Windows với Node 24.19.0, npm 11.17.0, Vitest 4.1.12, Playwright 1.66.0 và Chrome 158.0.8127.108. `npm.cmd run preview:moc3` chạy ở cổng 3200. `npm.cmd run test:e2e` đã tự dựng bản thử thứ hai trên cổng 58994 và dọn sau kiểm. Cả hai dùng dữ liệu trong thư mục tạm gồm 15 bài mẫu, 2 hướng dẫn và 1 nháp.
+
+| Nhóm | Kết quả | Bằng chứng |
+|---|---|---|
+| F01–F03 | Đạt | 2 phút thuộc short, 3 và 5 thuộc medium, 6 thuộc long. Lọc đồng thời theo dịp, vai trò và thời lượng. Với Đại diện nhà gái 3–5 phút, trang 1 có thu-nha-gai-01 đến 12 và trang 2 có 13. Có ngày trùng, đủ 13 slug khác nhau. |
+| F04–F06 | Đạt | Giữ bộ lọc khi đổi trang, tải lại, mở tab mới và Quay lại. Đổi lọc ở trang 2 bỏ page. Kiểm page=0, 999, page lặp, giá trị và khóa lạ, thứ tự tham số, xóa lọc, dịp trống và lọc hết kết quả. Hướng dẫn vẫn hiện. |
+| R01–R03 | Đạt | Ưu tiên bài nổi bật, dùng bài đầu chỉ mục khi thiếu và ẩn khối khi rỗng. Kiểm 4 neo mục lục, hướng dẫn và liên kết công khai. So clipboard với speechText gốc sau chuẩn hóa CRLF, giữ tiếng Việt và dòng trắng. Khi từ chối quyền, hiện chỉ dẫn và chọn được nguyên lời. |
+| U01–U03 | Đạt | Chrome mô phỏng 320/390/768/1440 px trên trang chủ, chuyên mục, chi tiết và Video. Kiểm lưới 1/2/3 cột, tràn ngang, chữ 150% ở trang đọc, Tab, Enter, Escape trong danh sách chọn, ba dịp, breadcrumb và Quay lại. Rà thêm ảnh 390 và 1440 px. |
+| D01–D06 | Đạt | Hai chuỗi dev → build → start với dữ liệu riêng. Sau khi rút bài, kiểm 13 URL, 291 phản hồi và 13 tệp JS. Nháp và trang biên tập trả 404, bài hợp lệ vẫn đọc được. |
+| Metadata và sitemap | Đạt | Kiểm canonical trỏ về URL gốc, Open Graph, mô tả, noindex, 404 và 23 URL sitemap của bản thử. Bản chính có 6 URL, không có tổ hợp lọc. |
+
+- [Vitest](../tests/listing.test.mjs) chạy bằng `npm.cmd test` đạt 17/17. [Playwright](../tests/reading.mjs) chạy qua `npm.cmd run test:e2e` và [hồi quy](../tests/content.mjs) qua `npm.cmd run test:content` đều đạt. Đã kiểm lại bản xem trước cổng 3200 bằng cùng kịch bản Playwright.
+- `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build`, `npm.cmd run content:status` và `npm.cmd run content:check` đều đạt. Ba tệp nội dung của dự án vẫn là draft, 0 công khai và 0 lỗi chặn. Đối chiếu Git cho thấy `content/` khớp Mốc 2. Đã quét 13 tệp trong `.next/static`, 257 tệp trong `.next/server` và 3 tệp trong `generated/` của bản chính, không tìm thấy slug thử hay đường dẫn bộ dữ liệu thử.
+- Đã kiểm đủ các ca F, R, U và D theo phạm vi Mốc 3. Chưa thử trên điện thoại thật. Khung đồ họa tiếp tục dùng trong lúc chờ ảnh được duyệt. Chưa đối chiếu ảnh chia sẻ thật hoặc clip thật.
+
+### 2026-12-15 · Nam duyệt và chốt Mốc 3
+
+- `npm.cmd run content:status` và `npm.cmd run content:check` xác nhận bài Đại diện nhà trai, hướng dẫn chuẩn bị phát biểu lễ cưới và video Ngắt nhịp trong lời chào hai gia đình đều ở trạng thái `draft`. Có 0 nội dung công khai và 0 lỗi chặn. `npm.cmd test` chạy lại đạt 17/17.
+- Đã rà soát phạm vi commit. Các tệp dưới `content/` khớp Mốc 2. Commit ghi mã tạo dữ liệu thử trong `tests/` để chạy lại. Tệp MDX thử được sinh trong bản sao tạm, cùng bản build và chỉ mục tự động nằm ngoài commit. Mốc 4 đang chờ Nam giao triển khai.

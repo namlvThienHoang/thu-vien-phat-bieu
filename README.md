@@ -1,6 +1,20 @@
 # Thư viện phát biểu
 
-Mốc 2 dùng MDX cục bộ. Ba nội dung ban đầu ở trạng thái `draft`. Mở [Biên tập](http://127.0.0.1:3000/bien-tap) trên máy chạy dev để xem bản nháp. Danh sách, bài nổi bật, trang chi tiết công khai và sitemap lấy dữ liệu `published`.
+Thư viện dùng MDX cục bộ. Ba nội dung ban đầu ở trạng thái `draft`. Mở [Biên tập](http://127.0.0.1:3000/bien-tap) trên máy chạy dev để xem bản nháp. Danh sách, bài nổi bật, trang chi tiết công khai và sitemap lấy dữ liệu `published`.
+
+## Xem thử Mốc 3
+
+Từ thư mục dự án, chạy lệnh sau khi cần mở lại bản thử. Lệnh tạo bản sao tạm, cài gói theo lockfile, tạo dữ liệu thử và chạy bản build riêng trên máy. Chờ hai đường dẫn hiện trong PowerShell. Dùng Ctrl+C để dừng.
+
+```powershell
+npm.cmd run preview:moc3
+```
+
+- Mở [Đám cưới · Đại diện nhà gái · 3–5 phút](http://127.0.0.1:3200/dip/dam-cuoi?role=dai-dien-nha-gai&duration=medium). Có 12 bài ở trang đầu và 1 bài ở [trang sau](http://127.0.0.1:3200/dip/dam-cuoi?role=dai-dien-nha-gai&duration=medium&page=2). Tải lại, mở tab mới và thử nút Quay lại của trình duyệt.
+- Ở trang 2, chọn thời lượng 1–2 phút rồi bấm **Áp dụng**. URL bỏ `page`, hiện thông báo không khớp và liên kết **Xóa bộ lọc**. So sánh với [Buổi tiệc](http://127.0.0.1:3200/dip/buoi-tiec), dịp chưa có bài mẫu. Cả hai trang đều có hướng dẫn.
+- Mở [Lời chào hai họ trong lễ thành hôn](http://127.0.0.1:3200/bai-phat-bieu/thu-nha-gai-01). Chọn **Lời phát biểu mẫu**, bấm **Sao chép lời mẫu** và dán vào trình soạn thảo. Dữ liệu trong bản thử chỉ dùng để kiểm chức năng, thời lượng là giá trị thử.
+
+Chạy `npm.cmd test` để kiểm bằng Vitest và `npm.cmd run test:e2e` để kiểm bằng Playwright trên Chrome. Lệnh thứ hai tự dựng bản thử trong thư mục tạm với cổng riêng, rồi dừng máy chủ và dọn thư mục. Chạy `npm.cmd run test:content` để kiểm hồi quy D01–D06.
 
 ## Chạy trên Windows
 
@@ -58,4 +72,4 @@ Các ảnh dưới đây ghi nhận prototype Mốc 1 tại commit `61c92b9`. Sc
 - `scripts/schema.mjs` kiểm trường và media. `scripts/catalog.mjs` kiểm tham chiếu. `scripts/content.mjs` sinh chỉ mục và danh sách import phía máy chủ trong `generated/`. `scripts/dev.mjs` theo dõi thay đổi. Chỉ sửa nguồn MDX.
 - `content:status` liệt kê tệp và chênh lệch từ lần sinh thành công gần nhất. `content:check` báo lỗi xuất bản với mã thoát khác 0. `content:generate` sinh lại chỉ mục công khai. Dev sinh thêm chỉ mục nháp. Build thay chỉ mục dev bằng bản trống rồi dựng lại dữ liệu công khai. Sitemap dùng `SITE_URL` khi có, mặc định là `http://127.0.0.1:3100`.
 - `package.json`, `package-lock.json` và `tsconfig.json` ghi scripts, phiên bản phụ thuộc và chế độ strict.
-- [Trạng thái dự án](docs/PROJECT_STATUS.md) và [việc kế tiếp](docs/NEXT_ACTION.md) ghi kết quả Mốc 1 và điểm chờ duyệt.
+- [Trạng thái dự án](docs/PROJECT_STATUS.md) và [việc kế tiếp](docs/NEXT_ACTION.md) ghi kết quả kiểm và điểm chờ duyệt.
