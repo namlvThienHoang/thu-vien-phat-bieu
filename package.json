@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:e2e": "node tests/preview.mjs --test",
     "preview:moc3": "node tests/preview.mjs",
+    "preview:moc4": "node scripts/preview-moc4.mjs",
     "lint": "eslint .",
     "typecheck": "node scripts/content.mjs generate && next typegen && tsc --noEmit",
     "build": "node scripts/content.mjs build && next build",

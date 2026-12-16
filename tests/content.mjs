@@ -211,7 +211,7 @@ async function production(origin, published) {
   try {
     const page = await browser.newPage();
     await page.route("**/*", async route => {
-      const response = await route.fetch();
+      const response = await route.fetch({ maxRetries: 2 });
       responses++;
       if ((await response.body()).includes(marker)) leaks.push(response.url());
       await route.fulfill({ response });
@@ -246,6 +246,7 @@ async function production(origin, published) {
         if (!privateRoute) assert.match(rsc.headers.get("content-type"), /text\/x-component/);
       }
     }
+    await page.unrouteAll({ behavior: "wait" });
     if (!published) assert.deepEqual(leaks, []);
     console.log("Chrome", browser.version(), routes.length, "URL,", responses, "phản hồi");
   } finally {

@@ -1,13 +1,13 @@
 # Trạng thái Thư viện phát biểu
 
-Nam đã duyệt Mốc 3. Bản bàn giao nằm trong commit local `Hoàn thành Mốc 3 Thư viện phát biểu` trên nhánh `main`. Xem [cách mở lại bản thử với hai trang kết quả](../README.md#xem-thử-mốc-3).
+**Mốc 4 — Đã duyệt.** Bản production local có 3 hướng dẫn, 5 bài mẫu và 11 ảnh chính. [Mở danh mục ở cổng 3100](http://127.0.0.1:3100/bai-phat-bieu) · [Bảng đối chiếu và bằng chứng](moc-4/BAN_GIAO.md).
 
 | Mốc | Trạng thái | Bằng chứng |
 |---|---|---|
 | 1 | Đã duyệt | Nam duyệt ngày 15/12/2026. [Tám ảnh toàn trang](../README.md#kiểm-luồng-và-xem-ảnh). |
 | 2 | Đã duyệt | Nam duyệt ngày 15/12/2026. D01–D06 đã đạt. [Cách tự thử](../README.md#tự-thử-biên-tập-trên-máy). |
 | 3 | Đã duyệt | Nam duyệt ngày 15/12/2026. F01–F06, R01–R03, U01–U03 và hồi quy D01–D06 đã đạt. |
-| 4 | Chưa bắt đầu | — |
+| 4 | Đã duyệt | Nam duyệt ngày 16/12/2026. [Bàn giao 8 bài và 11 ảnh](moc-4/BAN_GIAO.md). |
 | 5 | Chưa bắt đầu | — |
 | 6 | Chưa bắt đầu | — |
 | 7 | Chưa bắt đầu | — |
@@ -90,3 +90,40 @@ Playwright 1.66.0, Chrome 158.0.8127.108 trên Windows. Script dùng thư mục 
 
 - `npm.cmd run content:status` và `npm.cmd run content:check` xác nhận bài Đại diện nhà trai, hướng dẫn chuẩn bị phát biểu lễ cưới và video Ngắt nhịp trong lời chào hai gia đình đều ở trạng thái `draft`. Có 0 nội dung công khai và 0 lỗi chặn. `npm.cmd test` chạy lại đạt 17/17.
 - Đã rà soát phạm vi commit. Các tệp dưới `content/` khớp Mốc 2. Commit ghi mã tạo dữ liệu thử trong `tests/` để chạy lại. Tệp MDX thử được sinh trong bản sao tạm, cùng bản build và chỉ mục tự động nằm ngoài commit. Mốc 4 đang chờ Nam giao triển khai.
+
+### 2026-12-15 · Mốc 4 · Duyệt bài và ảnh đầu tiên
+
+- Đầu phiên `main` sạch tại `1cc795d`. Giữ slug `dai-dien-nha-trai`, vai trò, ngày, cờ nổi bật và trạng thái `draft`. Dùng lời của bố chú rể, tách phần tập đọc và thay tên ra khỏi `speechText`. Ước tính 1 phút 58 giây cho 266 tiếng ở nhịp 135 tiếng/phút kể cả ngắt nghỉ. Chưa đọc bấm giờ.
+- [Ảnh Jay jay Redelinghuys / Pexels](moc-4/README.md) có giấy phép sử dụng và chỉnh sửa. Chưa xác nhận bối cảnh Việt Nam hay người cầm micro là bố chú rể. Ảnh WebP 1280 × 720 chờ duyệt nằm trong tài liệu. Chỉ bản sao dev biệt lập có ảnh trong `public/images/` và `cover` kèm alt trong MDX. Không tạo ảnh AI.
+- Đã chạy `npm.cmd run content:status` và `npm.cmd run content:check` trong dự án. Cả ba nội dung đều là nháp, 0 công khai, 0 lỗi chặn. Hướng dẫn ẩn liên kết tới bài nháp. Video nháp vẫn thiếu `publishedAt`, `youtubeId` và `durationSeconds`.
+- Trong bản sao tạm, đã chạy `npm.cmd ci --offline --no-fund --no-audit`, `npm.cmd run content:check` đạt và `npm.cmd run dev -- --port 3000`. Playwright trên Chrome 158.0.8127.108 mô phỏng 390 × 844 px mở từ [danh sách biên tập](http://127.0.0.1:3000/bien-tap). Đã kiểm alt, không tràn ngang, xem ảnh chụp với mặt và micro trong khung 354 × 88,5 px. Clipboard khớp 7 đoạn trong `speechText` sau chuẩn hóa CRLF, không kèm chỉ dẫn.
+- Chưa kiểm trên điện thoại thật. Chưa chạy nhóm C, D, U và build của toàn Mốc 4. Dừng để Nam duyệt mẫu, chưa thay đổi các bài còn lại, chưa commit, push hoặc deploy.
+
+### 2026-12-16 · Kiểm lại bản duyệt mẫu
+
+- Nhánh `main` tại `1cc795d` còn các thay đổi của phiên mẫu. Giữ nguyên lời nói và slug. So sánh hai tệp MDX cho thấy bản xem trước chỉ thêm `cover` với đường dẫn và alt. SHA-256 của WebP trong bản xem trước khớp tệp trong `docs/moc-4/`. Đã đối chiếu lại tác giả và [điều kiện sử dụng ảnh](moc-4/README.md).
+- `npm.cmd run content:status` và `npm.cmd run content:check` xác nhận 3 nháp, 0 công khai và 0 lỗi chặn. Bản sao có ảnh cũng đạt `content:check`. Đã mở lại bằng `npm.cmd run dev -- --port 3000`. URL nháp qua `/bien-tap` trả 200, URL công khai của bài trả 404.
+- Playwright với Chrome 158 mô phỏng 390 × 844 px. Đã chụp lại [toàn trang](moc-4/390-dai-dien-nha-trai.png) và kiểm tra mặt cùng micro nằm trọn khung. Sao chép khớp 7 đoạn, 266 tiếng. Lần thử từ chối đầu tiên quá hạn khi đổi quyền trong cùng ngữ cảnh. Sau khi xóa quyền đã cấp trong phiên thử và xác nhận `clipboard-write` là `denied`, hướng dẫn chọn tay hiện đúng, văn bản chọn được khớp `speechText`.
+- Vẫn chờ Nam duyệt bài và ảnh mẫu. Thời lượng là ước tính, chưa đọc bấm giờ hoặc kiểm trên điện thoại thật. Chưa chạy C, D, U và build cho toàn Mốc 4.
+
+### 2026-12-16 · Nam duyệt lời mẫu và cho phép tạo một ảnh AI
+
+- Nam duyệt lời Đại diện nhà trai. Bài vẫn là `draft` trên nhánh `main` tại `1cc795d`. Lời đã duyệt khớp giữa tệp MDX và trang xem trước.
+- Tạo một ảnh bằng OpenAI ImageGen tích hợp, minh họa bố chú rể phát biểu dưới rạp cưới thôn quê miền Bắc. Ảnh Pexels của Jay jay Redelinghuys được dùng làm tham chiếu vị trí người nói và micro. Bản WebP 1280 × 720 có dung lượng 61.218 byte. Hồ sơ ghi nguồn, prompt và alt. [Hồ sơ ảnh](moc-4/README.md).
+- Bản xem trước biệt lập ở cổng 3000 dùng WebP và alt mới. `npm.cmd run content:check` đạt trong repo và bản sao với 3 nháp, 0 công khai, 0 lỗi chặn. Playwright với Chrome 158.0.8127.108 xác nhận trang biên tập mở bài qua cổng 3000, alt đúng, không tràn ngang ở 390 px và URL công khai trả 404.
+- Trong khung 354 × 88,5 px, khuôn mặt và thân micro hiện rõ. Mép ảnh cắt nhẹ phần tóc trên cùng và dây micro. Kiểm trên trình duyệt mô phỏng. [Ảnh chụp toàn trang ở 390 px](moc-4/390-dai-dien-nha-trai-ai.png).
+
+### 2026-12-16 · Bàn giao đủ danh mục Mốc 4
+
+- Nam duyệt ảnh AI mẫu và cho phép tạo 10 ảnh còn lại. Tệp nguồn giữ 5 bài mẫu, 3 hướng dẫn và 1 video ở `draft`. Lời và ảnh Đại diện nhà trai đã duyệt. Khung ảnh bài mẫu dùng tỷ lệ 16:9 để giữ vùng đầu và micro. Ảnh chính gồm 1 ảnh đầu trang, 3 ảnh dịp, 5 ảnh bài mẫu và 2 banner, tổng 1.078.236 byte. Nguồn và quyền sử dụng áp dụng cho từng ảnh được ghi trong [bảng đối chiếu](moc-4/BAN_GIAO.md).
+- `npm.cmd run preview:moc4` cài gói, kiểm nội dung và build bản sao tạm. Chỉ bản sao có 8 mục `published`, 11 WebP kèm alt trong `public/images/` và máy chủ cổng 3300 trên loopback. Video nháp chưa có clip. Lần dựng đầu phát hiện mất dấu nháy của ngày. Sau khi giữ kiểu dữ liệu của frontmatter qua `parseDocument`, bản sao kiểm nội dung và build đạt.
+- `npm.cmd run test:content` đạt D01–D06 ở lượt chạy lại. Lượt đầu bị ngắt kết nối prefetch trong Playwright. `npm.cmd run test:e2e` đạt U01–U03 cùng các ca lọc và đọc trên dữ liệu thử. `npm.cmd run content:check`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd test` (17/17) và `npm.cmd run build` đạt ở repo.
+- C01 và C02 đạt trên bản Mốc 4 ở cổng 3300. Đã kiểm số bài, dịp, vai trò, bài nổi bật, liên kết hướng dẫn, 14 URL sitemap và alt của cả 11 ảnh. Đối chiếu khung ảnh ở 390 và 1440 px, kiểm thêm không tràn ngang ở 320 và 768 px. [11 khung ảnh ở 390 px](moc-4/kiem-anh/390-11-anh.webp) · [10 ảnh chụp màn hình](moc-4/BAN_GIAO.md#ảnh-chụp-từ-bản-xem-trước).
+- Toàn bộ thời lượng là ước tính. Còn chờ đọc bấm giờ, kiểm trên điện thoại thật và Nam duyệt phần mới. Các thay đổi nằm trong thư mục làm việc để duyệt trước khi commit.
+
+### 2026-12-16 · Nam duyệt và chốt Mốc 4
+
+- Nam duyệt 3 hướng dẫn, 5 bài mẫu và 11 ảnh. Tám bài chuyển sang `published` ngày 16/12/2026 trên bản local. Năm lời mẫu giữ nguyên `speechText` và có nhãn “Thời lượng ước tính” trong lời dẫn theo xác nhận của Nam. Video `ngat-nhip-loi-chao` vẫn ở `draft`.
+- Đã đưa đúng 11 WebP vào `public/images/` cùng đường dẫn và alt trong frontmatter. [Bảng đối chiếu và nguồn ảnh](moc-4/BAN_GIAO.md).
+- `npm.cmd run content:check`, `npm.cmd run lint`, `npm.cmd run typecheck` và `npm.cmd run build` đạt. Chạy `npm.cmd start -- --hostname 127.0.0.1 --port 3100` với `SITE_URL=http://127.0.0.1:3100`. Playwright trên Chrome 158.0.8127.108 ở 390 và 1440 px xác nhận 14 trang trả 200, gồm 8 bài đã duyệt, 11 ảnh hiển thị đúng alt và tên. Đối chiếu đủ 14 URL sitemap đúng host. Thư viện video trống, `/bien-tap` và đường dẫn video nháp trả 404. [Production local](http://127.0.0.1:3100/bai-phat-bieu) · [Sitemap local](http://127.0.0.1:3100/sitemap.xml).
+- Phạm vi bàn giao là commit local Mốc 4. Mốc 5 chờ yêu cầu triển khai riêng.

@@ -1,7 +1,7 @@
 # Việc kế tiếp
 
-**Mốc 4 · Nội dung và hình ảnh.** Nam đã duyệt Mốc 3. Chờ Nam giao triển khai và cung cấp nguồn ảnh có quyền sử dụng hoặc phạm vi tạo ảnh được phép. [Kế hoạch Mốc 4](PROJECT_PLAN.md#mốc-4--nội-dung-và-hình-ảnh).
+**Mốc 4 đã duyệt và chốt local.** Tám bài đã duyệt ở trạng thái `published`, video vẫn ở `draft`. Cả năm bài mẫu ghi thời lượng ước tính theo xác nhận của Nam. [Danh mục production local](http://127.0.0.1:3100/bai-phat-bieu) · [Bảng bàn giao Mốc 4](moc-4/BAN_GIAO.md).
 
-Ưu tiên bài Đại diện nhà trai với thời lượng mục tiêu hai phút và một phương án ảnh để Nam duyệt giọng văn và phong cách. Sau khi mẫu được duyệt, hoàn thiện tổng cộng 3 hướng dẫn, 5 bài mẫu và 11 ảnh chính. Tối ưu ảnh WebP và ghi đường dẫn, alt, nguồn và quyền sử dụng. [Danh mục biên tập và hình ảnh](CONTENT_GUIDELINES.md).
+**Mốc 5 · Thư viện video.** Chờ Nam giao triển khai. Phạm vi gồm component dùng chung ở thư viện và trang bài, bốn lựa chọn lọc, trạng thái rỗng, poster cục bộ và nhánh lỗi với nút Thử lại, Mở trên YouTube. Chỉ tải trình phát YouTube sau thao tác bấm phát. [Kế hoạch Mốc 5](PROJECT_PLAN.md#mốc-5--thư-viện-video).
 
-Giữ nội dung đang chờ duyệt ở `draft`. Khi được duyệt, chuẩn bị bản `published` trên local để kiểm số lượng. Chạy nhóm C, D, U và build. Bàn giao bảng đối chiếu slug, vai trò, thời lượng và cách đo, trạng thái, nguồn ảnh, ảnh chụp và các mục còn thiếu.
+Dùng dữ liệu thử biệt lập cho trạng thái có clip và lỗi khi chưa có clip được cấp quyền nhúng. Khi Nam cung cấp URL hoặc ID thật, xác nhận quyền nhúng và đối chiếu bài liên quan. Chạy V01–V04 theo điều kiện thực tế và báo riêng kết quả mô phỏng với lần phát clip thật. [Kế hoạch kiểm thử](TEST_PLAN.md).

@@ -57,10 +57,12 @@ export function Listing({ occasion, query }: { occasion?: Occasion; query: Query
   const results = listSpeeches(catalog.speeches, query, occasion?.slug);
   if (results.redirectTo) redirect(results.redirectTo);
   const { hasSpeeches, path, count, items } = results;
+  const usePhotoLayout = occasion && !occasion.banner && "src" in occasion.image;
   return <main id="main" className="shell inner-main">
     <Breadcrumb items={occasion ? [{label:"Bài mẫu", href:"/bai-phat-bieu"},{label:occasion.name}] : [{label:"Bài mẫu"}]} />
-    <div className="page-banner">
-      <Artwork kind={occasion?.slug ?? "hero"} media={occasion?.banner ?? occasion?.image} banner />
+    <div className={usePhotoLayout ? "page-banner page-banner-photo" : "page-banner"}>
+      <Artwork kind={occasion?.slug ?? "hero"} media={occasion?.banner ?? occasion?.image}
+        banner={!usePhotoLayout} />
       <div className="banner-copy">
         <h1>{occasion?.name ?? "Bài phát biểu mẫu"}</h1>
         <p>{occasion?.description ?? "Chọn lời phát biểu phù hợp với dịp và vai trò của bạn."}</p>

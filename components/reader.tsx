@@ -16,13 +16,15 @@ export async function Reader({ item }: { item: Speech | Guide }) {
   const occasion = site.occasions.find(o => o.slug === item.occasion)!;
   const isSpeech = "role" in item;
   const draft = item.status === "draft";
+  const cover = isSpeech ? item.cover : occasion.banner ?? item.cover;
+  const usePhotoLayout = cover && "src" in cover && (isSpeech || !occasion.banner);
   return <main id="main" className="shell inner-main">
     <Breadcrumb items={[
       draft ? { label: "Biên tập", href: "/bien-tap" } : { label: occasion.name, href: "/dip/" + occasion.slug },
       { label: isSpeech ? item.roleLabel : "Hướng dẫn" },
     ]} />
-    <div className="page-banner">
-      <Artwork kind={occasion.slug} media={occasion.banner ?? item.cover} banner />
+    <div className={usePhotoLayout ? "page-banner page-banner-photo" : "page-banner"}>
+      <Artwork kind={occasion.slug} media={cover} banner={!usePhotoLayout} />
       <div className="banner-copy">
         <p className="kicker">{isSpeech ? "Bài mẫu" : "Hướng dẫn"}{draft && " · Bản nháp nội bộ"}</p>
         <h1>{item.title}</h1>

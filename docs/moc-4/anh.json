@@ -1,0 +1,112 @@
+{
+  "source": "OpenAI ImageGen tích hợp",
+  "rights": "Quyền đối với đầu ra theo Điều khoản sử dụng OpenAI, trong phạm vi pháp luật áp dụng và quyền bên thứ ba.",
+  "terms": "https://openai.com/policies/terms-of-use/#content",
+  "credit": "Ảnh minh họa tạo bằng AI · OpenAI ImageGen",
+  "images": [
+    {
+      "file": "public/images/hero-ai.webp",
+      "target": "site/home.mdx",
+      "field": "hero.image",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Một phụ nữ Việt cầm micro phát biểu trước người nghe trong hội trường.",
+      "approved": true
+    },
+    {
+      "file": "public/images/dip-cuoc-hop-ai.webp",
+      "target": "site/cuoc-hop.mdx",
+      "field": "image",
+      "width": 1280,
+      "height": 720,
+      "alt": "Các đồng nghiệp trao đổi quanh bàn họp có sổ ghi chép.",
+      "approved": true
+    },
+    {
+      "file": "public/images/dip-buoi-tiec-ai.webp",
+      "target": "site/buoi-tiec.mdx",
+      "field": "image",
+      "width": 1280,
+      "height": 720,
+      "alt": "Khách trò chuyện quanh bàn tiệc tri ân dưới ánh đèn ấm.",
+      "approved": true
+    },
+    {
+      "file": "public/images/dip-dam-cuoi-ai.webp",
+      "target": "site/dam-cuoi.mdx",
+      "field": "image",
+      "width": 1280,
+      "height": 720,
+      "alt": "Người thân hai gia đình chào nhau dưới rạp cưới ở làng quê miền Bắc.",
+      "reference": "Ảnh AI Đại diện nhà trai đã duyệt, phong cách",
+      "approved": true
+    },
+    {
+      "file": "public/images/nguoi-chu-tri-ai.webp",
+      "target": "bai-phat-bieu/nguoi-chu-tri.mdx",
+      "field": "cover",
+      "width": 1280,
+      "height": 720,
+      "alt": "Người chủ trì mặc sơ mi xanh phát biểu trước đồng nghiệp quanh bàn họp.",
+      "approved": true
+    },
+    {
+      "file": "public/images/chu-tiec-ai.webp",
+      "target": "bai-phat-bieu/chu-tiec-tri-an.mdx",
+      "field": "cover",
+      "width": 1280,
+      "height": 720,
+      "alt": "Chủ tiệc cầm micro phát biểu bên bàn tiệc tri ân.",
+      "approved": true
+    },
+    {
+      "file": "public/images/dai-dien-nha-trai-ai.webp",
+      "target": "bai-phat-bieu/dai-dien-nha-trai.mdx",
+      "field": "cover",
+      "width": 1280,
+      "height": 720,
+      "alt": "Ảnh AI minh họa bố chú rể cầm micro phát biểu dưới rạp cưới ở làng quê miền Bắc.",
+      "reference": "Pexels 8063149 · Jay jay Redelinghuys, bố cục",
+      "approved": true
+    },
+    {
+      "file": "public/images/dai-dien-nha-gai-ai.webp",
+      "target": "bai-phat-bieu/dai-dien-nha-gai.mdx",
+      "field": "cover",
+      "width": 1280,
+      "height": 720,
+      "alt": "Mẹ cô dâu mặc áo dài đỏ sẫm cầm micro trước khách dự lễ cưới.",
+      "reference": "Ảnh AI Đại diện nhà trai đã duyệt, phong cách",
+      "approved": true
+    },
+    {
+      "file": "public/images/co-dau-chu-re-ai.webp",
+      "target": "bai-phat-bieu/co-dau-chu-re.mdx",
+      "field": "cover",
+      "width": 1280,
+      "height": 720,
+      "alt": "Cô dâu áo dài trắng cầm micro, chú rể đứng bên cạnh dưới rạp cưới.",
+      "reference": "Ảnh AI Đại diện nhà trai đã duyệt, phong cách",
+      "approved": true
+    },
+    {
+      "file": "public/images/banner-dam-cuoi-ai.webp",
+      "target": "site/dam-cuoi.mdx",
+      "field": "banner",
+      "width": 1920,
+      "height": 480,
+      "alt": "Khách ngồi dùng tiệc dưới rạp cưới dựng trong sân nhà.",
+      "reference": "Ảnh AI Đại diện nhà trai đã duyệt, phong cách",
+      "approved": true
+    },
+    {
+      "file": "public/images/banner-video-ai.webp",
+      "target": "site/video.mdx",
+      "field": "banner.image",
+      "width": 1920,
+      "height": 480,
+      "alt": "Máy quay và micro đặt cạnh nhau trên mặt bàn gỗ.",
+      "approved": true
+    }
+  ]
+}
