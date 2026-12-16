@@ -1,0 +1,60 @@
+{
+  "chrome": "158.0.8127.108",
+  "width": 390,
+  "mock": true,
+  "pages": [
+    {
+      "url": "http://127.0.0.1:3500/video",
+      "before": {
+        "external": [],
+        "iframes": 0
+      }
+    },
+    {
+      "url": "http://127.0.0.1:3501/video",
+      "before": {
+        "external": [],
+        "iframes": 0
+      },
+      "poster": "/images/dai-dien-nha-trai-ai.webp",
+      "after": {
+        "external": [
+          {
+            "url": "https://www.youtube.com/iframe_api",
+            "method": "GET",
+            "resource": "script"
+          },
+          {
+            "url": "https://www.youtube.com/embed/TVPBtest501?enablejsapi=1&autoplay=1&playsinline=1&origin=http%3A%2F%2F127.0.0.1%3A3501",
+            "method": "GET",
+            "resource": "document"
+          }
+        ],
+        "iframes": 1
+      }
+    },
+    {
+      "url": "http://127.0.0.1:3501/bai-phat-bieu/dai-dien-nha-trai#video",
+      "before": {
+        "external": [],
+        "iframes": 0
+      },
+      "poster": "/images/dai-dien-nha-trai-ai.webp",
+      "after": {
+        "external": [
+          {
+            "url": "https://www.youtube.com/iframe_api",
+            "method": "GET",
+            "resource": "script"
+          },
+          {
+            "url": "https://www.youtube.com/embed/TVPBtest501?enablejsapi=1&autoplay=1&playsinline=1&origin=http%3A%2F%2F127.0.0.1%3A3501",
+            "method": "GET",
+            "resource": "document"
+          }
+        ],
+        "iframes": 1
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { List } from "lucide-react";
 import { Artwork, Breadcrumb, Meta } from "./library";
 import { CopySpeech } from "./copy-speech";
+import { VideoPlayer } from "./video-player";
 import { catalog, site } from "@/generated/public";
 import type { Guide, Speech } from "@/lib/content/types";
 
@@ -55,7 +56,7 @@ async function SpeechBody({ item }: { item: Speech }) {
       </section>
       <section id="ca-nhan-hoa" tabIndex={-1}><h2>Gợi ý cá nhân hóa</h2>{tips.map((tip, i) => <p key={i}>{tip}</p>)}</section>
       {video && <section id="video" tabIndex={-1}>
-        <h2>{video.title}</h2>
+        <VideoPlayer video={video} />
         <Link className="text-link" href={`/video#${video.slug}`}>Mở trong thư viện video</Link>
       </section>}
       {guides.length > 0 && <section>

@@ -1,6 +1,6 @@
 # Trạng thái Thư viện phát biểu
 
-**Mốc 4 — Đã duyệt.** Bản production local có 3 hướng dẫn, 5 bài mẫu và 11 ảnh chính. [Mở danh mục ở cổng 3100](http://127.0.0.1:3100/bai-phat-bieu) · [Bảng đối chiếu và bằng chứng](moc-4/BAN_GIAO.md).
+**Mốc 5 — Đã duyệt cho bản đầu với thư viện video trống.** V01–V03 đạt theo phạm vi thử. **V04 — Chờ clip được phép nhúng.** [Bằng chứng Network](moc-5/network.json).
 
 | Mốc | Trạng thái | Bằng chứng |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 2 | Đã duyệt | Nam duyệt ngày 15/12/2026. D01–D06 đã đạt. [Cách tự thử](../README.md#tự-thử-biên-tập-trên-máy). |
 | 3 | Đã duyệt | Nam duyệt ngày 15/12/2026. F01–F06, R01–R03, U01–U03 và hồi quy D01–D06 đã đạt. |
 | 4 | Đã duyệt | Nam duyệt ngày 16/12/2026. [Bàn giao 8 bài và 11 ảnh](moc-4/BAN_GIAO.md). |
-| 5 | Chưa bắt đầu | — |
+| 5 | Đã duyệt | Nam duyệt ngày 16/12/2026 cho bản đầu với thư viện trống. [Cách chạy lại](NEXT_ACTION.md) · [Bằng chứng Network](moc-5/network.json). |
 | 6 | Chưa bắt đầu | — |
 | 7 | Chưa bắt đầu | — |
 
@@ -127,3 +127,25 @@ Playwright 1.66.0, Chrome 158.0.8127.108 trên Windows. Script dùng thư mục 
 - Đã đưa đúng 11 WebP vào `public/images/` cùng đường dẫn và alt trong frontmatter. [Bảng đối chiếu và nguồn ảnh](moc-4/BAN_GIAO.md).
 - `npm.cmd run content:check`, `npm.cmd run lint`, `npm.cmd run typecheck` và `npm.cmd run build` đạt. Chạy `npm.cmd start -- --hostname 127.0.0.1 --port 3100` với `SITE_URL=http://127.0.0.1:3100`. Playwright trên Chrome 158.0.8127.108 ở 390 và 1440 px xác nhận 14 trang trả 200, gồm 8 bài đã duyệt, 11 ảnh hiển thị đúng alt và tên. Đối chiếu đủ 14 URL sitemap đúng host. Thư viện video trống, `/bien-tap` và đường dẫn video nháp trả 404. [Production local](http://127.0.0.1:3100/bai-phat-bieu) · [Sitemap local](http://127.0.0.1:3100/sitemap.xml).
 - Phạm vi bàn giao là commit local Mốc 4. Mốc 5 chờ yêu cầu triển khai riêng.
+
+### 2026-12-16 · Mốc 5 — Chờ duyệt
+
+Đầu phiên `main` sạch tại `b6320e1`. Thư viện và bài mẫu cùng đọc `catalog.videos` từ chỉ mục public. [VideoPlayer](../components/video-player.tsx) hiển thị dịp, thời lượng, tên và mô tả. [VideoControls](../components/video-controls.tsx) chỉ tải API YouTube và tạo iframe sau khi bấm Phát. Nút Xem video trong mục lục chỉ chuyển đến `#video`.
+
+- Node 24.19.0, npm 11.17.0. `npm.cmd run content:check`, `npm.cmd run lint`, `npm.cmd run typecheck`, `npm.cmd run build` đạt. Production local cổng 3500 có 5 bài mẫu và 3 hướng dẫn. Video `ngat-nhip-loi-chao` vẫn là `draft`, thiếu ngày xuất bản, ID và số giây. Không có lỗi chặn.
+- `npm.cmd run preview:moc5` tạo bản sao biệt lập ở thư mục tạm. [Kịch bản Playwright](../tests/video.mjs) kiểm trên Chrome 158.0.8127.108 với khung nhìn 390 và 1440 px. Trình duyệt tạo yêu cầu, Playwright chặn và trả phản hồi giả lập. [Nhật ký Network ở 390 px](moc-5/network.json) ghi URL, loại yêu cầu và số iframe.
+- `npm.cmd run test:video` chạy lại V01–V03 trên bản chính và bản sao cổng 62320, mã thoát 0. Lần trước Windows khóa thư mục khi dọn. Đã sửa để chờ tiến trình đóng và thử lại khi cần. Trong ca rút rồi khôi phục, số bản ghi công khai của bản thử lần lượt là 10, 9 và 10. Dùng sự kiện lỗi của [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference#onError) để mô phỏng chặn nhúng.
+- Không đổi `content/` hoặc `public/`. Quét `generated/public.ts`, `generated/entries`, `generated/published.json`, `.next/static` và `.next/server` ngoài bản đồ mã nguồn, không thấy ID hoặc slug thử hay slug video nháp. Thay đổi giữ tại thư mục làm việc, chưa commit, push hoặc deploy.
+
+| Ca | Kết quả | Đối chiếu |
+|---|---|---|
+| V01 | Đạt trên production local | [Tất cả](moc-5/trong.jpg), Cuộc họp, Buổi tiệc và Đám cưới đều báo “Chưa có video minh họa”. Liên kết mở đúng danh sách chung hoặc đúng dịp. Không có nút phát, iframe hay yêu cầu ngoài trang. |
+| V02 | Đạt với dữ liệu thử | [Thư viện thử](moc-5/thu-vien.jpg) có 2 / 1 / 0 / 1 video theo thứ tự lọc trên. Video độc lập 0:58 dùng ảnh Cuộc họp. Clip liên kết 2:05 cùng ID `TVPBtest501` và poster `/images/dai-dien-nha-trai-ai.webp` ở cả hai nơi. Trước Phát có 0 yêu cầu ngoài và 0 iframe. Sau Phát mỗi trang ghi 1 GET `/iframe_api`, 1 GET `/embed/TVPBtest501` trên www.youtube.com và 1 iframe. |
+| V03 | Đạt với lỗi mô phỏng | [Chặn nhúng](moc-5/loi-nhung.jpg), mất mạng, chặn script và quá hạn tải 15 giây đều giữ tên, poster, Thử lại và Mở trên YouTube. Thử lại tạo iframe mới. Trang đọc vẫn sao chép đủ dấu và dòng trắng sau chuẩn hóa CRLF của Windows. Rút clip liên kết về draft ẩn thẻ, mục lục video và trình phát. Clip độc lập vẫn còn. Khôi phục published hiện lại ở cả hai nơi. |
+| V04 | Chờ clip được phép nhúng | Kiểm phát, tua, âm lượng, toàn màn hình và phụ đề trên máy tính và điện thoại khi có clip được phép nhúng. |
+
+### 2026-12-16 · Nam duyệt và chốt Mốc 5
+
+- Nam duyệt bản đầu với thư viện video trống. `npm.cmd run content:check` và `npm.cmd run build` đạt. Chạy `npm.cmd start -- --hostname 127.0.0.1 --port 3502` với `SITE_URL=http://127.0.0.1:3502`. Đối chiếu chỉ mục và HTTP 200 đúng tiêu đề của 5 bài phát biểu, 3 hướng dẫn. [Thư viện trống ở cả bốn bộ lọc](http://127.0.0.1:3502/video) · [Sitemap 14 URL](http://127.0.0.1:3502/sitemap.xml).
+- Video `ngat-nhip-loi-chao` giữ trạng thái `draft`. URL video nháp và `/bien-tap` trả HTTP 404. Quét 446 tệp trong `generated`, `.next/static` và `.next/server`, không tìm thấy ID hay slug dữ liệu thử hoặc slug video nháp. Mã tạo dữ liệu thử ở `tests/` sinh nội dung trong bản sao tạm.
+- **V04 — Chờ clip được phép nhúng.** Phiên này chốt Mốc 5 bằng commit local. Mốc 6 chờ Nam giao nghiệm thu production từ checkout sạch.
